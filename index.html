@@ -150,16 +150,18 @@ img { display: block; max-width: 100%; }
   .was { position: relative; display: table; line-height: 1.2; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
   .was::after { content: ''; position: absolute; left: -2px; right: -2px; top: 52%; height: 1.5px; background: var(--coral); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s 0.35s ease; }
   .cap.on .was::after { transform: scaleX(1); }
-  .cap b { display: block; color: var(--coral-text); font-size: min(20px, 5.1vw); line-height: 1.4; letter-spacing: -0.02em; margin-bottom: 8px; } .cap span.t { display: block; text-wrap: pretty; color: var(--muted); font-size: min(15px, 3.85vw); line-height: 1.55; }
+  .cap b em { font-style: normal; color: var(--coral-text); }
+  .cap b { display: block; color: var(--fg); font-size: min(20px, 5.1vw); line-height: 1.4; letter-spacing: -0.02em; margin-bottom: 8px; } .cap span.t { display: block; text-wrap: pretty; color: var(--muted); font-size: min(15px, 3.85vw); line-height: 1.55; }
   :root { --cap-bg: rgba(255, 255, 255, 0.78); } :root[data-theme='dark'] { --cap-bg: rgba(30, 37, 51, 0.8); }
   /* 아래에서 올라오는 시트 */
   .after { background: var(--tile); position: relative; padding: 48px 0 8px; border-radius: 12px 12px 0 0; box-shadow: 0 -18px 40px -22px var(--shadow); }
   .after::before { content: ''; position: absolute; top: 12px; left: 50%; width: 36px; height: 4px; border-radius: 2px; background: var(--line); translate: -50% 0; }
-  .after h2 { font-size: 24px; margin-bottom: 16px; }
-  .rows { list-style: none; margin: 0 0 48px; padding: 0; } .rows li { padding: 16px 0; border-bottom: 1px solid var(--line); } .rows span { display: block; text-wrap: pretty; color: var(--muted); font-size: 15px; }
-  /* 이 문장만 예외로 한 줄에 둔다: 좁은 휴대폰에서는 글자를 조금 줄여 맞춘다 */
-  .rows span.one { white-space: nowrap; letter-spacing: -0.03em; font-size: min(15px, 3.6vw); }
-  .after h2.last { margin-bottom: 24px; } .rows b { display: block; margin-bottom: 4px; font-size: 17px; }
+  .after h2 { font-size: 24px; margin-bottom: 16px; } .after h2 em { font-style: normal; color: var(--coral-text); }
+  /* 구분선 없이 체크 표시와 한 문장씩 */
+  .rows { list-style: none; margin: 0 0 48px; padding: 0; display: grid; gap: 12px; }
+  .rows li { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+  .rows li::before { content: ''; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.3l3 3 6-6.6' fill='none' stroke='%23ff6b4a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+  .after h2.last { margin-bottom: 24px; }
   .ftbg { background: var(--tile); } .ftbg .ft { padding-top: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); } .ftbg .ft nav { margin-bottom: 4px; }
 </style>
 </head>
@@ -257,23 +259,23 @@ img { display: block; max-width: 100%; }
       <div class="shot"><img class="l" loading="lazy" src="./assets/l-us.jpg" alt="남은 날과 파트너 초대가 있는 우리 탭" width="780" height="1688"><img class="d" loading="lazy" src="./assets/d-us.jpg" alt="" width="780" height="1688"></div>
     </div>
     <div class="caps">
-    <div class="cap on"><span class="was">뭐부터 하지?</span><b>할 것만 담으면, 그게 우리 로드맵이에요</b><span class="t">할 일 61개를 준비 시기별로 펼쳐 놨어요.<br>우리가 할 것만 골라 담으면 순서는 알아서 잡혀요.</span></div>
-    <div class="cap"><span class="was">추가금 폭탄</span><b>사인하기 전에 물어볼 것부터 알려 드려요</b><span class="t">웨딩홀 계약이라면 보증인원을 줄일 수 있는지부터요.<br>할 일마다 주의할 것, 순서, 꿀팁이 들어 있어요.</span></div>
-    <div class="cap"><span class="was">깜깜이 견적</span><b>모두 얼마인지, 한 줄로 보여요</b><span class="t">낸 돈과 낼 돈을 적어 두기만 하세요.<br>계약금과 잔금까지 합쳐서 지금 얼마인지 알려 드려요.</span></div>
-    <div class="cap"><span class="was">놓친 일정</span><b>상담도 예약도 달력 한 장에</b><span class="t">적어 둔 일정과 할 일의 목표일이 같은 달력에 모여요.<br>전날 저녁에 알림으로 한 번 더 챙겨 드려요.</span></div>
-    <div class="cap"><b>혼자 챙기지 않아도 돼요</b><span class="t">파트너에게 초대 링크나 QR을 보내면 같은 기록을 함께 봐요.</span></div>
+    <div class="cap on"><span class="was">뭐부터 하지?</span><b>할 것만 담으면, 그게 <em>우리 로드맵</em>이에요</b><span class="t">할 일 61개를 준비 시기별로 펼쳐 놨어요.<br>우리가 할 것만 골라 담으면 순서는 알아서 잡혀요.</span></div>
+    <div class="cap"><span class="was">추가금 폭탄</span><b><em>사인하기 전에</em> 물어볼 것부터 알려 드려요</b><span class="t">웨딩홀 계약이라면 보증인원을 줄일 수 있는지부터요.<br>할 일마다 주의할 것, 순서, 꿀팁이 들어 있어요.</span></div>
+    <div class="cap"><span class="was">깜깜이 견적</span><b>모두 얼마인지, <em>한 줄로</em> 보여요</b><span class="t">낸 돈과 낼 돈을 적어 두기만 하세요.<br>계약금과 잔금까지 합쳐서 지금 얼마인지 알려 드려요.</span></div>
+    <div class="cap"><span class="was">놓친 일정</span><b>상담도 예약도 <em>달력 한 장에</em></b><span class="t">적어 둔 일정과 할 일의 목표일이 같은 달력에 모여요.<br>전날 저녁에 알림으로 한 번 더 챙겨 드려요.</span></div>
+    <div class="cap"><b><em>혼자</em> 챙기지 않아도 돼요</b><span class="t">파트너에게 초대 링크나 QR을 보내면 같은 기록을 함께 봐요.</span></div>
     </div>
     <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   </div></div>
   <div class="steps" aria-hidden="true"><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
 
   <div class="after"><div class="wrap">
-    <h2 class="rv">시작은 가볍게</h2>
+    <h2 class="rv">시작은 <em>가볍게</em></h2>
     <ul class="rows">
-      <li class="rv" style="--i:0"><b>가입 없이 바로 시작해요</b><span class="one">이메일도 전화번호도 묻지 않아요. 기록은 이 휴대폰에 저장돼요.</span></li>
-      <li class="rv" style="--i:1"><b>둘의 기록은 둘만 읽어요</b><span>함께 쓸 때는 휴대폰에서 암호화해 보내서 서버도 내용을 읽지 못해요.</span></li>
+      <li class="rv" style="--i:0">가입 없이 바로 시작해요</li>
+      <li class="rv" style="--i:1">둘의 기록은 둘만 읽어요</li>
     </ul>
-    <h2 class="rv last">걱정은 지우고, 준비만 남겨요</h2>
+    <h2 class="rv last">걱정은 <em>지우고</em>, 기록만 <em>남겨요</em></h2>
     <a class="btn block rv" href="https://apps.apple.com/kr/app/%EC%9B%A8%EB%94%A9%EC%8A%A4%ED%85%9D/id6845381298" data-store>App Store에서 받기</a>
   </div></div>
 </main>
