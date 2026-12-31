@@ -97,6 +97,8 @@ img { display: block; max-width: 100%; }
   html.top body { background: var(--ck-base); }
   /* 아래 시트가 화면을 반 넘게 덮으면 시트 색으로: 시트가 화면 맨 아래 끝까지 이어져 보인다 */
   html.end body { background: var(--tile); }
+  /* 본문은 제 바탕색을 가진다: body 색이 바뀌어도 시트 뒤 화면은 그대로다 */
+  main { background: var(--ground); }
   .logo { font-size: 20px; gap: 10px; } .logo img { width: 34px; height: 34px; border-radius: 10px; }
   /* 옆 여백 24: 참고한 소개 페이지들의 휴대폰 옆 여백(20~32)에 맞췄다 */
   .wrap { padding-left: 24px; padding-right: 24px; }
@@ -127,6 +129,10 @@ img { display: block; max-width: 100%; }
   .stack { position: relative; flex: 1 1 0; min-height: 0; width: min(100% - 40px, 330px); margin-bottom: -24px;
     /* 캡처는 카드에 닿기 전에 흐려져 사라진다: 카드와 겹쳐 보이지 않는다 */
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent calc(100% - 24px)); mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent calc(100% - 24px)); }
+  /* 테두리는 캡처 안쪽에 그린다: 바깥에 그리면 흐려지는 가림(mask)에 잘려 사라진다 */
+  .stack .shot { box-shadow: none; }
+  .stack .shot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--shot-rim); pointer-events: none; }
+  :root { --shot-rim: rgba(31, 42, 68, 0.16); } :root[data-theme='dark'] { --shot-rim: rgba(255, 255, 255, 0.18); }
   .stack .shot { position: absolute; inset: 0; opacity: 0; scale: 0.96; transition: opacity 0.5s, scale 0.5s; }
   .stack .shot.on { opacity: 1; scale: 1; }
   .stack .shot img { height: 100%; object-fit: cover; object-position: top; }
