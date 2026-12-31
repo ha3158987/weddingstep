@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -92,55 +92,63 @@ img { display: block; max-width: 100%; }
 }
 
   /* H 의 틀(코랄 첫 화면, 붙잡아 둔 화면, 문구만 바뀜, 아래 시트)에 A 의 문구(걱정 넷과 그 답)를 넣었다 */
-  body { background: var(--ground); }
+  /* 휴대폰 브라우저는 노치 둘레를 body 바탕색으로 칠한다: 첫 화면이 보이는 동안은 첫 화면 색, 지나가면 본문 바탕색 */
+  body { background: var(--ground); transition: background-color 0.3s; }
+  html.top body { background: var(--ck-base); }
+  /* 아래 시트가 화면을 반 넘게 덮으면 시트 색으로: 시트가 화면 맨 아래 끝까지 이어져 보인다 */
+  html.end body { background: var(--tile); }
+  .logo { font-size: 20px; gap: 10px; } .logo img { width: 34px; height: 34px; border-radius: 10px; }
   /* 옆 여백 24: 참고한 소개 페이지들의 휴대폰 옆 여백(20~32)에 맞췄다 */
   .wrap { padding-left: 24px; padding-right: 24px; }
   /* 첫 화면 색은 A(앱 시작 화면)의 번진 파스텔. 아래쪽은 다음 구획 바탕으로 자연스럽게 이어진다 */
-  .hero { min-height: 92svh; display: flex; background:
-    linear-gradient(to bottom, transparent 82%, var(--ground) 100%),
+  .hero { min-height: 100svh; display: flex; background:
+    linear-gradient(to bottom, var(--ck-base) 0, transparent 96px),
+    linear-gradient(to bottom, transparent 86%, var(--ground) 100%),
     radial-gradient(110% 60% at 0% 0%, var(--ck-a) 0%, transparent 60%),
     radial-gradient(90% 60% at 100% 25%, var(--ck-b) 0%, transparent 60%),
     radial-gradient(120% 70% at 40% 100%, var(--ck-c) 0%, transparent 65%), var(--ck-base); }
-  .hero .wrap { display: flex; flex-direction: column; padding-top: 24px; padding-bottom: 48px; }
+  .hero .wrap { display: flex; flex-direction: column; padding-top: 16px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   /* 동사 네 개는 가운데, 설명과 버튼은 첫 화면 아래 경계에 붙인다. 동사 오른쪽에는 켜진 동사에 맞는 작은 그림이 떴다가 내려간다 */
-  .mid { margin: auto 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .pics { position: relative; flex: none; width: 160px; height: 160px; }
+  .mid { margin: auto 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pics { position: relative; flex: none; width: 168px; height: 168px; margin-right: -12px; }
   .pic { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; filter: drop-shadow(0 10px 14px rgba(70, 60, 130, 0.18)); animation: pic 4.8s infinite both; animation-delay: calc(var(--i) * 1.2s); }
   @keyframes pic { 0% { opacity: 0; translate: 0 16px; scale: 0.92; } 7%, 26% { opacity: 1; translate: 0 0; scale: 1; } 33%, 100% { opacity: 0; translate: 0 16px; scale: 0.92; } }
   @media (prefers-reduced-motion: reduce) { .pic { animation: none; } .pic[style*="--i:0"] { opacity: 1; } }
-  .verbs { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+  .verbs { margin: 0; font-size: 38px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
   .verbs span { display: block; opacity: 0.38; animation: lit 4.8s infinite; animation-delay: calc(var(--i) * 1.2s); }
   @keyframes lit { 0%, 30% { opacity: 1; color: var(--coral-text); } 40%, 100% { opacity: 0.38; color: inherit; } }
-  .hero p { margin-bottom: 24px; color: var(--muted); }
+  .hero p { margin-bottom: 20px; color: var(--muted); font-size: 16px; }
+  .btn { min-height: 56px; font-size: 17px; }
   /* 붙잡아 둔 무대: 화면과 문구만 바뀐다 */
-  /* 간격은 8 의 배수(8, 16, 24, 32, 48)만 쓴다. 화면과 문구 카드를 한 묶음으로 세로 가운데에 둔다 */
+  /* 화면 캡처는 폭을 넓혀 위쪽부터 크게 보여 주고, 문구 카드는 그 아래 끝에 겹쳐 화면 바닥에 붙인다 */
   .stage { position: sticky; top: 0; height: 100svh; }
-  .stage .wrap { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding-top: 32px; padding-bottom: 32px; }
-  .stack { position: relative; flex: none; height: min(calc(100svh - 264px), 540px); aspect-ratio: 390 / 844; }
+  .stage .wrap { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-top: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .stack { position: relative; flex: 1 1 0; min-height: 0; width: min(100% - 40px, 330px); margin-bottom: -40px; }
   .stack .shot { position: absolute; inset: 0; opacity: 0; scale: 0.96; transition: opacity 0.5s, scale 0.5s; }
   .stack .shot.on { opacity: 1; scale: 1; }
   .stack .shot img { height: 100%; object-fit: cover; object-position: top; }
-  .dots { position: absolute; top: 50%; right: 12px; translate: 0 -50%; display: grid; gap: 8px; }
+  .dots { position: absolute; top: 40%; right: 10px; translate: 0 -50%; display: grid; gap: 8px; }
   .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line); transition: 0.3s; } .dots i.on { height: 18px; background: var(--coral); }
   .steps { margin-top: -100svh; position: relative; pointer-events: none; }
   .step { height: 85svh; } .step:last-child { height: 125svh; }
-  .caps { display: grid; width: 100%; flex: none; }
-  .cap { grid-area: 1 / 1; align-self: start; opacity: 0; translate: 0 10px; transition: opacity 0.4s, translate 0.4s; padding: 16px 20px; border-radius: 12px;
-    background: var(--glass-bg); -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%);
+  .caps { position: relative; display: grid; width: calc(100% + 16px); flex: none; min-height: 168px; align-items: end; }
+  .cap { grid-area: 1 / 1; align-self: end; opacity: 0; translate: 0 10px; transition: opacity 0.4s, translate 0.4s; padding: 20px 16px; border-radius: 12px;
+    background: var(--cap-bg); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
     box-shadow: inset 0 0 0 1px var(--glass-rim), 0 14px 30px -14px var(--shadow); }
   .cap.on { opacity: 1; translate: 0 0; }
-  .was { position: relative; display: inline-block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+  .was { position: relative; display: inline-block; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
   .was::after { content: ''; position: absolute; left: -2px; right: -2px; top: 52%; height: 1.5px; background: var(--coral); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s 0.35s ease; }
   .cap.on .was::after { transform: scaleX(1); }
-  .cap b { display: block; color: var(--coral-text); font-size: 18px; line-height: 1.4; letter-spacing: -0.02em; margin-bottom: 8px; } .cap span.t { display: block; text-wrap: pretty; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .cap b { display: block; color: var(--coral-text); font-size: min(20px, 5.1vw); line-height: 1.4; letter-spacing: -0.02em; margin-bottom: 8px; } .cap span.t { display: block; text-wrap: pretty; color: var(--muted); font-size: min(15px, 3.85vw); line-height: 1.55; }
+  :root { --cap-bg: rgba(255, 255, 255, 0.78); } :root[data-theme='dark'] { --cap-bg: rgba(30, 37, 51, 0.8); }
   /* 아래에서 올라오는 시트 */
   .after { background: var(--tile); position: relative; padding: 48px 0 16px; border-radius: 12px 12px 0 0; box-shadow: 0 -18px 40px -22px var(--shadow); }
   .after::before { content: ''; position: absolute; top: 12px; left: 50%; width: 36px; height: 4px; border-radius: 2px; background: var(--line); translate: -50% 0; }
-  .after h2 { font-size: 22px; margin-bottom: 16px; }
-  .rows { list-style: none; margin: 0 0 48px; padding: 0; } .rows li { padding: 16px 0; border-bottom: 1px solid var(--line); } .rows span { display: block; text-wrap: pretty; color: var(--muted); font-size: 14px; }
+  .after h2 { font-size: 24px; margin-bottom: 16px; }
+  .rows { list-style: none; margin: 0 0 48px; padding: 0; } .rows li { padding: 16px 0; border-bottom: 1px solid var(--line); } .rows span { display: block; text-wrap: pretty; color: var(--muted); font-size: 15px; }
   /* 이 문장만 예외로 한 줄에 둔다: 좁은 휴대폰에서는 글자를 조금 줄여 맞춘다 */
-  .rows span.one { white-space: nowrap; font-size: min(14px, 3.45vw); }
-  .after h2.last { margin-bottom: 24px; } .rows b { display: block; margin-bottom: 4px; }
+  .rows span.one { white-space: nowrap; letter-spacing: -0.03em; font-size: min(15px, 3.6vw); }
+  .after h2.last { margin-bottom: 24px; } .rows b { display: block; margin-bottom: 4px; font-size: 17px; }
   .ftbg { background: var(--tile); }
 </style>
 </head>
@@ -238,7 +246,7 @@ img { display: block; max-width: 100%; }
 
   </div>
   <p>먼저 준비해 본 사람이 순서대로 정리해 뒀어요.<br>두 분은 따라오기만 하면 돼요.</p>
-  <a class="btn block" href="https://apps.apple.com/kr/app/%EC%9B%A8%EB%94%A9%EC%8A%A4%ED%85%9D/id6845381298">App Store에서 받기</a>
+  <a class="btn block" href="https://apps.apple.com/kr/app/%EC%9B%A8%EB%94%A9%EC%8A%A4%ED%85%9D/id6845381298" data-store>App Store에서 받기</a>
 </div></header>
 
 <main>
@@ -266,12 +274,18 @@ img { display: block; max-width: 100%; }
       <li class="rv" style="--i:1"><b>둘의 기록은 둘만 읽어요</b><span>함께 쓸 때는 휴대폰에서 암호화해 보내서 서버도 내용을 읽지 못해요.</span></li>
     </ul>
     <h2 class="rv last">걱정은 지우고, 준비만 남겨요</h2>
-    <a class="btn block rv" href="https://apps.apple.com/kr/app/%EC%9B%A8%EB%94%A9%EC%8A%A4%ED%85%9D/id6845381298">App Store에서 받기</a>
+    <a class="btn block rv" href="https://apps.apple.com/kr/app/%EC%9B%A8%EB%94%A9%EC%8A%A4%ED%85%9D/id6845381298" data-store>App Store에서 받기</a>
   </div></div>
 </main>
 <div class="ftbg"><footer class="ft wrap"><nav><a href="./privacy/">개인정보 처리방침</a><a href="./terms/">이용약관</a><a href="mailto:grinding.hannah@gmail.com">문의하기</a></nav><small>© 2026 웨딩스텝</small></footer></div>
 <script>
   addEventListener('DOMContentLoaded', () => {
+    new IntersectionObserver(([e]) => document.documentElement.classList.toggle('top', e.intersectionRatio > 0.5), { threshold: [0, 0.5, 1] }).observe(document.querySelector('.hero'));
+    // 받기 버튼: 안드로이드 휴대폰이고 Play 스토어 주소가 있으면 그쪽으로 잇는다. 주소가 비어 있는 동안은 모두 App Store 로 간다
+    const PLAY = '';
+    if (PLAY && /Android/i.test(navigator.userAgent)) document.querySelectorAll('a[data-store]').forEach((a) => { a.href = PLAY; a.textContent = 'Google Play에서 받기'; });
+    const sheet = document.querySelector('.after'), end = () => document.documentElement.classList.toggle('end', sheet.getBoundingClientRect().top < innerHeight * 0.5);
+    addEventListener('scroll', end, { passive: true }); end();
     const steps = [...document.querySelectorAll('.step')], shots = document.querySelectorAll('.stack .shot'), caps = document.querySelectorAll('.cap'), dots = document.querySelectorAll('.dots i');
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
