@@ -238,7 +238,7 @@ img { display: block; max-width: 100%; }
 
   </div>
   <p>먼저 준비해 본 사람이 순서대로 정리해 뒀어요.<br>두 분은 따라오기만 하면 돼요.</p>
-  <a class="btn block" href="#" data-store>App Store에서 받기</a>
+  <a class="btn block" href="https://apps.apple.com/kr/app/%EC%9B%A8%EB%94%A9%EC%8A%A4%ED%85%9D/id6845381298">App Store에서 받기</a>
 </div></header>
 
 <main>
@@ -266,13 +266,12 @@ img { display: block; max-width: 100%; }
       <li class="rv" style="--i:1"><b>둘의 기록은 둘만 읽어요</b><span>함께 쓸 때는 휴대폰에서 암호화해 보내서 서버도 내용을 읽지 못해요.</span></li>
     </ul>
     <h2 class="rv last">걱정은 지우고, 준비만 남겨요</h2>
-    <a class="btn block rv" href="#" data-store>App Store에서 받기</a>
+    <a class="btn block rv" href="https://apps.apple.com/kr/app/%EC%9B%A8%EB%94%A9%EC%8A%A4%ED%85%9D/id6845381298">App Store에서 받기</a>
   </div></div>
 </main>
 <div class="ftbg"><footer class="ft wrap"><nav><a href="./privacy/">개인정보 처리방침</a><a href="./terms/">이용약관</a><a href="mailto:grinding.hannah@gmail.com">문의하기</a></nav><small>© 2026 웨딩스텝</small></footer></div>
 <script>
   addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('a[data-store]').forEach((a) => a.addEventListener('click', (e) => { if (a.getAttribute('href') === '#') e.preventDefault(); }));
     const steps = [...document.querySelectorAll('.step')], shots = document.querySelectorAll('.stack .shot'), caps = document.querySelectorAll('.cap'), dots = document.querySelectorAll('.dots i');
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
